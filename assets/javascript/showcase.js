@@ -11,14 +11,18 @@
     cafe: "Cafe & Restro",
     fun: "Fun",
     intro: "Intro",
+    motion: "Motion Graphics",
     testimonials: "Testimonials"
   };
 
   // cat, folder inside assets/vid, file name (no extension), length in seconds
   var REELS = [
     { cat: "cafe", folder: "cafe and restro reels", file: "Video-23029", dur: 15.4 },
+    { cat: "cafe", folder: "cafe and restro reels", file: "Video-23340", dur: 20.3 },
+    { cat: "cafe", folder: "cafe and restro reels", file: "Video-23911", dur: 16.6 },
     { cat: "cafe", folder: "cafe and restro reels", file: "Video-39461", dur: 15.1 },
     { cat: "cafe", folder: "cafe and restro reels", file: "Video-47163", dur: 29.2 },
+    { cat: "cafe", folder: "cafe and restro reels", file: "Video-55825", dur: 10.1 },
     { cat: "cafe", folder: "cafe and restro reels", file: "Video-66530", dur: 18.4 },
     { cat: "cafe", folder: "cafe and restro reels", file: "Video-6941", dur: 14.5 },
     { cat: "fun", folder: "fun-reels", file: "Video-42642", dur: 58.8 },
@@ -29,6 +33,8 @@
     { cat: "intro", folder: "intro reels", file: "Video-66193", dur: 50.3 },
     { cat: "intro", folder: "intro reels", file: "Video-82858", dur: 36.2 },
     { cat: "intro", folder: "intro reels", file: "Video-99056", dur: 51.1 },
+    { cat: "motion", folder: "motion graphics", file: "New Mobile Intro_1", dur: 20.0, landscape: true },
+    { cat: "motion", folder: "motion graphics", file: "Reels Video", dur: 16.0 },
     { cat: "testimonials", folder: "testimonials-reels", file: "Video-19945", dur: 43.3 },
     { cat: "testimonials", folder: "testimonials-reels", file: "Video-52191", dur: 27.3 },
     { cat: "testimonials", folder: "testimonials-reels", file: "Video-64687", dur: 45.6 },
@@ -74,7 +80,7 @@
   }
 
   function srcOf(r) { return encodeURI("assets/vid/" + r.folder + "/" + r.file + ".mp4"); }
-  function posterOf(r) { return "assets/images/posters/" + r.folder.replace(/ /g, "-") + "-" + r.file + ".jpg"; }
+  function posterOf(r) { return encodeURI("assets/images/posters/" + r.folder.replace(/ /g, "-") + "-" + r.file + ".jpg"); }
 
   // ---------- build tabs ----------
   var counts = { all: REELS.length };
@@ -292,6 +298,7 @@
     var r = REELS[idx];
     tVideo.src = srcOf(r);
     tVideo.poster = posterOf(r);
+    stage.classList.toggle("is-landscape", !!r.landscape);
     tTitle.innerHTML = "<em>" + pad(pos + 1) + " / " + pad(playlist.length) + "</em>Reel " + pad(idx + 1) + " · " + CATEGORIES[r.cat];
     showTC(tTc, 0);
     var p = tVideo.play();
